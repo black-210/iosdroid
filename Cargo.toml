@@ -1,0 +1,11 @@
+[package]
+name = "iosdroid"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ounce-core = "1.1.0"
+unicorn-engine = "2.1"
+goblin = "0.8"
+yaxpeax-arm = "0.3"
+yaxpeax-arch = "0.3"
