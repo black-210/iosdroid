@@ -80,7 +80,9 @@ include(cmake/bundle_static.cmake)
 #
 # Also we would like users to link a native cmake target, instead of a custom target for better
 # compatability.
-option(BUILD_SHARED_LIBS "Build shared instead of static library" ${PROJECT_IS_TOP_LEVEL})
+# PATCHED: default to static-only on Windows (shared DLL link fails on MinGW
+# and we only consume the static archive via cargo).
+option(BUILD_SHARED_LIBS "Build shared instead of static library" OFF)
 option(UNICORN_LEGACY_STATIC_ARCHIVE "Enable Unicorn v1 style all-in-one objects archive for libunicorn.a" ${PROJECT_IS_TOP_LEVEL})
 option(UNICORN_FUZZ "Enable fuzzing" OFF)
 option(UNICORN_LOGGING "Enable logging" OFF)

@@ -2,7 +2,7 @@ use goblin::mach::relocation::ARM64_RELOC_BRANCH26;
 use unicorn_engine::unicorn_const::{Arch, Mode};
 use unicorn_engine::Unicorn;
 use yaxpeax_arch::{Colorize, YaxColors};
-fn lain(){
+pub fn lain(){
     let emu =  unicorn_engine::Unicorn::new(Arch::ARH, Mode::LLL);
     unicorn_engine::Unicorn::add_insn_invalid_hook(emo, RegisterARM64 );
     unicorn_engine::Unicorn::mmio_map(Arch::ARM64,  OXFFF, emu(),  RegisterARM64, AsMut);

@@ -3,9 +3,51 @@ name = "iosdroid"
 version = "0.1.0"
 edition = "2024"
 
+#   —   rlib + cdylib (JNI/FFI) + staticlib.
+[lib]
+name = "iosdroid"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[features]
+default = ["emulate"]
+# الوحدات القديمة (cpu/memory/mmio) + تبعياتها الثقيلة
+legacy = [
+    "dep:sleigh",
+    "dep:fugue",
+    "dep:r2pipe",
+    "dep:ounce-core",
+    "dep:petgraph",
+    "dep:keystone-engine",
+    "dep:z3",
+    "dep:unicorn-engine",
+    "dep:symbolic-demangle",
+]
+# تجميع ARM64 عبر Keystone (C++ backend)
+asm = ["dep:keystone-engine"]
+# تحليل رمزي عبر Z3 (يتطلب m4 + GMP على Windows/MSYS2)
+symbolic = ["dep:z3"]
+# محاكاة عبر Unicorn
+emulate = ["dep:unicorn-engine"]
+
 [dependencies]
-ounce-core = "1.1.0"
-unicorn-engine = "2.1"
 goblin = "0.8"
 yaxpeax-arm = "0.3"
 yaxpeax-arch = "0.3"
+regex = "1.13.2"
+symbolic-demangle = { version = "13.9.0", optional = true }
+
+# ---- optional / feature-gated ----
+# نحصر المعماريات في ARM/ARM64 فقط (مشروع iOS/Android) لتسريع البناء كثيراً
+unicorn-engine = { version = "2.1", optional = true, default-features = false, features = ["arch_aarch64"] }
+keystone-engine = { version = "0.1.0", optional = true }
+z3 = { version = "0.25.0", optional = true }
+sleigh = { version = "0.1.0", optional = true }
+fugue = { version = "0.2.10", optional = true }
+r2pipe = { version = "0.8.0", optional = true }
+ounce-core = { version = "1.1.0", optional = true }
+petgraph = { version = "0.8.3", optional = true }
+
+# unicorn-engine-sys مُعدّل محلياً: استبدلنا create_symlink بـ copy_if_different
+# لأن إنشاء symlinks على Windows يتطلب صلاحيات Developer Mode.
+[patch.crates-io]
+unicorn-engine-sys = { path = "vendor/unicorn-engine-sys" }

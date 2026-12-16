@@ -119,6 +119,9 @@ fn build_with_cmake() {
         config.define("UNICORN_LOGGING", "ON");
     }
 
+    // PATCHED: MinSizeRel — ملفات TCG الضخمة تستهلك ذاكرة كبيرة مع -g
+    config.define("CMAKE_BUILD_TYPE", "MinSizeRel");
+
     let dst = config
         .define("UNICORN_BUILD_TESTS", "OFF")
         .define("UNICORN_INSTALL", "ON")

@@ -51,7 +51,9 @@ function(bundle_static_library tgt_name bundled_tgt_name library_name)
     OUTPUT_NAME "${library_name}"
     SYMLINK_NAME "${library_name}.o"
   )
+  # PATCHED for Windows without Developer Mode: symlinks need privileges,
+  # so we copy the file instead of creating a symlink.
   add_custom_command(TARGET ${bundled_tgt_name} POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E create_symlink "$<TARGET_FILE_NAME:${bundled_tgt_name}>" "$<TARGET_FILE_DIR:${bundled_tgt_name}>/$<TARGET_PROPERTY:${bundled_tgt_name},SYMLINK_NAME>"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:${bundled_tgt_name}>" "$<TARGET_FILE_DIR:${bundled_tgt_name}>/$<TARGET_PROPERTY:${bundled_tgt_name},SYMLINK_NAME>"
   )
 endfunction()

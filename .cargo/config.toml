@@ -1,0 +1,7 @@
+# إعدادات بناء خاصة بالمشروع على Windows/MSYS2.
+# unicorn-engine-sys يحتاج clang ليولّد bindings — نوجّهه إلى LLVM المثبّت
+# معresource dir وملفات mingw حتى يجد stdbool.h وباقي الرؤوس.
+[env]
+BINDGEN_EXTRA_CLANG_ARGS = "--target=x86_64-w64-mingw32 -resource-dir=C:/Progra~1/LLVM/lib/clang/19 -I C:/msys64/mingw64/include -I C:/msys64/mingw64/x86_64-w64-mingw32/include"
+# unicorn C library يستهلك ذاكرة كبيرة — نبني بالتوازي=1 على الأجهزة محدودة الرام
+CMAKE_BUILD_PARALLEL_LEVEL = "1"
